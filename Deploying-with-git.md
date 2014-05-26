@@ -51,3 +51,7 @@ Then, `npm install` and `grunt` update the remote working dir with possible new 
 Last, `forever restart worldcup2014` reloads the main script in node, using [forever](https://github.com/nodejitsu/forever). It assumes that node is started with:
 
     forever start --uid "worldcup2014" index.js
+
+Note that it seems (it does work, but maybe there would be cases it does not) that I can easily run the post-receive hook manually:
+
+    .../worldcup2014/.git$ bash hooks/post-receive
