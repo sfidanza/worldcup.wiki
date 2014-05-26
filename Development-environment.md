@@ -15,6 +15,8 @@ My tasks setup is then the following:
 - nginx reload
 - nginx stop
 
+The thing I liked about the ant scripts was that you can commit them in your project, so the team can share them. You just have to import them in Eclipse. It is a bit more confusing with the external tools config (which you can still import and export, but you don't actually run in place, so if you change it, you have to re-export it to the project). However, it is not project-specific, a bit like the formatters, so you just need to share them with your team globally.
+
 
 ## Multiple consoles - ConEmu
 When I started the move to node.js, then nginx, then grunt, I worried about the number of consoles I had to keep around.
