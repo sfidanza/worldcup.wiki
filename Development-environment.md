@@ -1,0 +1,34 @@
+## Eclipse integration
+
+I am using Eclipse (4.2.2 at the time), and I am used to have build tools right a few clicks away in my IDE. This is why I use an IDE after all. I typically use a maven/ant build, so I usually integrate my build tools through an ant view in Eclipse. In one click, I can then launch a build of statics, deploy to my local server, launch jshint or js unit tests.
+
+With Grunt, the idea is to use the external tools instead. This is very well explained in this article:
+- http://paultavares.wordpress.com/2014/01/06/setup-an-eclipse-run-external-tool-configuration-for-grunt/
+
+About colors in the console, I installed the following plugin in Eclipse, and voilà, colors are working (almost, I assume some are not set using ANSI characters and so do not appear):
+- http://mihai-nita.net/2013/06/03/eclipse-plugin-ansi-in-console/
+
+My tasks setup is then the following:
+- Grunt (since I plugged the default build on the default task)
+- Grunt <prompt> (to allow for prototypical tasks like `minify` or `csslint`)
+- nginx start (I actually start it a different way - see below - but I use reload and stop)
+- nginx reload
+- nginx stop
+
+
+## Multiple consoles - ConEmu
+When I started the move to node.js, then nginx, then grunt, I worried about the number of consoles I had to keep around.
+- first, my node process, running `node index.js`, then stopping and restarting with each change
+- `start nginx`, and `nginx -s reload` each time I changed the routing config
+- a console at the project root to `grunt`, or `npm install` or such
+- another one to `grunt watch` (which in effect removes the need to `grunt` for building statics)
+- ssh to my production box to tweak config or check stuff
+
+Lucky for me, I had already adopted Git Extensions, so I did not need a console for that. I apologize to all command line lovers out there. Don't get me wrong, I have nothing against it, but I always feel that the less I type or click, the better. I feel even worse about a GUI that would make me click too much.
+
+The fourth console above is already a much better way of handling updates, namely running `grunt` every time I want to test client-side changes. I still need to do the same on the server side. Still, I need a way to control the console, and not have to open them manually one by one when I start working.
+
+Looking around, among other options, I found ConEmu, a multi-tab console emulator:
+- https://code.google.com/p/conemu-maximus5/
+
+With it, I have setup a group of 4 tabs, with nginx, node, `grunt watch` and the main cmd line in the project root. To start my work, I now need to start Eclipse, and start ConEmu on this tab group (which I can even do through the jump list). This automatically starts nginx, node and `grunt watch`, and gives me a console to do whatever else. As a bonus, I have another shortcut to putty to my production box, as another tab in ConEmu, so this gives me a multi-tab putty as well, another thing I had been looking for.
