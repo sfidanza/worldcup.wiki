@@ -24,6 +24,20 @@ Since the context here is quite simple, I actually tried what I did not want to 
 So, I think I still keep my initial opinion in case you run into troubles, but I accept that the `master`-only approach makes sense by default, until you actually face issues. And you may never face them.
 
 
+## Release a new version
+Once the code level is ready for production, there is one more task to perform: tag (and document) the release. Here is what I have to do:
+
+* `npm version minor -m "Release version v%s"`
+ - more generally: `npm version [<newversion> | major | minor | patch]`
+ - this updates package.json with the specified version
+ - commits the change and tags the branch accordingly (a custom message can be set with -m "whatever")
+* push the commit & tag to github (`git push github && git push github --tags`)
+* push the commit & tag to production (`git push production && git push production --tags`)
+
+References:
+* https://www.npmjs.org/doc/cli/npm-version.html
+
+
 ## SSH keys
 Weirdly, this is the part I struggled with. My local system is under windows, and a lot of the documentation is for linux, maybe that's a reason. Anyway, once I forced myself to think a bit, play with putty/puttygen/pageant (and read the help file!), it was rather easy to get it working.
 
