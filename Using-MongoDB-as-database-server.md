@@ -43,6 +43,7 @@ The MongoDB daemon will listen on port 12027 by default. You can configure this 
 * http://docs.mongodb.org/manual/reference/configuration-options/
 
 Then, you can use the `mongodb` module to access it:
+
     npm install mongodb --save
 
 For example in your main script like this:
