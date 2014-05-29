@@ -4,8 +4,8 @@
 The process is described in the link above, but it could be clearer. To summarize:
 * Download the (big) MongoDB zip
 * Unzip so you have, for example: `C:\mongodb\bin`
-* Create a `data\` subfolder in `C:\mongodb` (or anywhere else, just update the path in config below)
-* Create a `log\` subfolder in `C:\mongodb` (or anywhere else, just update the path in config below)
+* Create a `data\` subfolder in `C:\mongodb` (or anywhere else)
+* Create a `log\` subfolder in `C:\mongodb` (or anywhere else)
 * Create a `mongodb.conf` file in `C:\mongodb`, with the following contents:
 
 mongodb.conf
