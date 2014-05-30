@@ -43,6 +43,7 @@ Weirdly, this is the part I struggled with. My local system is under windows, an
 
 * https://help.ubuntu.com/community/SSH/OpenSSH/Keys
 * Putty help file
+* http://guides.beanstalkapp.com/version-control/git-on-windows.html
 
 
 ## Post-receive tasks
