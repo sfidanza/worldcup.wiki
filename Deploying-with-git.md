@@ -39,11 +39,15 @@ References:
 
 
 ## SSH keys
-Weirdly, this is the part I struggled with. My local system is under windows, and a lot of the documentation is for linux, maybe that's a reason. Anyway, once I forced myself to think a bit, play with putty/puttygen/pageant (and read the help file!), it was rather easy to get it working.
+Weirdly, this is the part I struggled with. My local system is under windows, and a lot of the documentation is for linux, maybe that's a reason. Anyway, once I forced myself to think a bit, play with putty/puttygen/pageant (and read the help file!), it was not so hard to get it working.
 
 * https://help.ubuntu.com/community/SSH/OpenSSH/Keys
 * Putty help file
 * http://guides.beanstalkapp.com/version-control/git-on-windows.html
+
+First, I managed to set the private ssh key correctly in putty, and it is used when pushing through git extensions, which has references to the putty utilities. However, it still failed through the command line (still asking for password). What I had missed was to set the GIT_SSH environment variable correctly (`GIT_SSH=c:\Program Files\Putty\plink.exe`). This is done by git extensions installer if you choose putty as SSH client, but I guess I chose openSSH at the time.
+
+With this, I got it to work in command line as well, when pageant is started, and the key loaded. However, this is not needed when pushing through git extensions: pageant would be started and the key loaded transparently if not there. Since the key is referenced in the git config, I would hope the command line `push` would do the same. So I added pageant to my windows startup, auto-loading my key. Good enough for now.
 
 
 ## Post-receive tasks
