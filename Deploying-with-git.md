@@ -61,7 +61,7 @@ Here is my post-receive hook:
     grunt
     forever restart worldcup2014 
 
-The first part is taken directly from Ryan Florence example. The `git reset --hard` is what resets the working directory to the exact state that I pushed. Since the branch is checked out in the working dir, I had to tweak `receive.denyCurrentBranch`, to avoid getting blocked at push time:
+The first part is taken directly from Ryan Florence's example. The `git reset --hard` is what resets the working directory to the exact state that I pushed. Since the branch is checked out in the working dir, I had to tweak `receive.denyCurrentBranch` on the server, to avoid getting blocked at push time:
 
     git config receive.denyCurrentBranch ignore
 
@@ -74,3 +74,7 @@ Last, `forever restart worldcup2014` reloads the main script in node, using [for
 Note that it seems (it does work, but maybe there would be cases it does not) that I can easily run the post-receive hook manually:
 
     .../worldcup2014/.git$ bash hooks/post-receive
+
+Do not forget to make it executable once created, or it will never trigger:
+
+    chmod +x .git/hooks/post-receive
