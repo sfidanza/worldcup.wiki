@@ -60,7 +60,7 @@ For reference, here is my task setup (mongod has to be started before node or th
     cmd /K "cd /d Y:\Stephane\localhost\node\worldcup2014" & grunt watch "-new_console:s2TH:t:watch"
     >cmd /K "cd /d Y:\Stephane\localhost\node\worldcup2014" "-new_console:t:build"
 
-I use `nodemon` to run the node app, so that it watches the `server/` folder and transparently reloads the server itself. No need to do it manually every time (and no forgetting anymore). The folder to watch is indicated inside `src/nodemon.json`. To install `nodemon` (using npm), just run:
+I use [nodemon](http://nodemon.io) to run the node app, so that it watches the `server/` folder and transparently reloads the server itself. No need to do it manually every time (and no forgetting anymore). The folder to watch is indicated inside `src/nodemon.json`. To install nodemon (using npm), just run:
 
     npm install -g nodemon
 
