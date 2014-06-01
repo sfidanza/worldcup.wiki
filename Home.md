@@ -19,3 +19,6 @@ Additional topics to be detailed or analyzed:
  - http://davidtucker.net/articles/automating-with-grunt/
  - http://www.sitepoint.com/writing-awesome-build-script-grunt/
  - jake vs grunt?
+* Coding
+ - handle requests, route, respond, plug middlewares
+ - access DB, asynchronous callbacks and Promise
