@@ -62,7 +62,7 @@ Inside a database, the documents are stored in collections, that are like tables
 
     	var collection = db.collection('users');
 
-And you can then do `collection.insert()`, `collection.find()`, `collection.update()`, ... Just check the official api, and keep in mind all of these are asynchronous. Feel free to check wrappers over that driver. So far, I did not need any.
+And you can then do `collection.insert()`, `collection.find()`, `collection.update()`, ... Just check the [official api](https://github.com/mongodb/node-mongodb-native), and keep in mind all of these are asynchronous. Feel free to check wrappers over that driver. So far, I did not need any.
 
 
 ## Remote management of your production database
