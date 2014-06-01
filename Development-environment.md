@@ -14,8 +14,24 @@ My tasks setup is then the following:
 - nginx start (I actually start it a different way - see below - but I use reload and stop)
 - nginx reload
 - nginx stop
+- release version
+
+Here is my cmd argument for the "release version" shortcut (I like that the post-receive tasks on my production server actually appear in the Eclipse console, so I see right away if something goes wrong):
+
+    /k grunt
+     && npm version ${string_prompt: version (major, minor, patch, <x.x.x>):minor} -m "Release version v%s"
+     && git push github master --tags
+     && git push production master --tags
+     && exit
 
 The thing I liked about the ant scripts was that you can commit them in your project, so the team can share them. You just have to import them in Eclipse. It is a bit more confusing with the external tools config (which you can still import and export, but you don't actually run in place, so if you change it, you have to re-export it to the project). However, it is not project-specific, a bit like the formatters, so you just need to share them with your team globally.
+
+### Nodeclipse
+I installed several plugins from [Nodeclipse](http://www.nodeclipse.org). In particular to get the debugging features in my node.js server code. It gets a bit to get used to (the code is duplicated in a new debug workspace at debug time), but everything is quite simple and works fine. You just have to load the node process in debug mode as well (`node --debug index.js` --- same with `nodemon`).
+
+Apart from debugging, there are a bunch of plugins that look interesting (including "ANSI Console" that I mentioned above). For example, the jshint plugin gives you the jshint warning at code time instead of build time, right as warnings in the code (even if I would like it to read my existing jshintrc files in subfolders --- one for client, one for server --- instead of having to add one global). The markdown editor and viewer allow me to see at edit time what my readme.md will look like.
+
+Check their download page for instructions and details.
 
 
 ## Multiple consoles - ConEmu
@@ -40,7 +56,12 @@ For reference, here is my task setup (mongod has to be started before node or th
 
     cmd /K "cd /d Y:\Stephane\System\Apps\nginx" & start nginx "-new_console:t:nginx"
     cmd /K "cd /d Y:\Stephane\System\Apps\mongodb\bin" & mongod --dbpath Y:\Stephane\localhost\mongodb "-new_console:s1TV:t:mongoDB"
-    cmd /K "cd /d Y:\Stephane\localhost\node\worldcup2014\src" & node index.js "-new_console:s1TH:t:node"
+    cmd /K "cd /d Y:\Stephane\localhost\node\worldcup2014\src" & nodemon --debug index.js "-new_console:s1TH:t:node"
     cmd /K "cd /d Y:\Stephane\localhost\node\worldcup2014" & grunt watch "-new_console:s2TH:t:watch"
     >cmd /K "cd /d Y:\Stephane\localhost\node\worldcup2014" "-new_console:t:build"
 
+I use `nodemon` to run the node app, so that it watches the `server/` folder and transparently reloads the server itself. No need to do it manually every time (and no forgetting anymore). The folder to watch is indicated inside `src/nodemon.json`. To install `nodemon` (using npm), just run:
+
+    npm install -g nodemon
+
+I also launch the process with `--debug` to be able to debug through Eclipse. The port is 5858 by default, and I don't need to change it (--debug[=port]). I use the nodeclipse plugins (see the Eclipse section above), which works correctly. It is weird however that it generates a new fake workspace on which to debug, which means you have to set breakpoints on this new set of files, that you access through the project explorer in the debug perspective.
