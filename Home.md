@@ -22,3 +22,8 @@ Additional topics to be detailed or analyzed:
 * Coding
  - handle requests, route, respond, plug middlewares
  - access DB, asynchronous callbacks and Promise
+	* https://www.promisejs.org/
+	* http://blog.parse.com/2013/01/29/whats-so-great-about-javascript-promises/
+	* http://www.html5rocks.com/en/tutorials/es6/promises/
+	* https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise
+	* http://gordonml.co.uk/post/promised-mongo-node-js-mongodb-and-promises
