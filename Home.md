@@ -34,3 +34,6 @@ Additional topics to be detailed or analyzed:
 	* http://developer.android.com/develop/index.html
 	* this is a mess, I do not understand how the interface coding can be so horrible, when it is so easy with html, css and javascript - just let me specify fragments directly in html/css!
 	* I'll try a bit more...
+* Signin with social networks
+ - social login with Google via OAuth2
+	* https://console.developers.google.com
