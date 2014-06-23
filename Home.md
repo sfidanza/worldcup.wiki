@@ -37,3 +37,5 @@ Additional topics to be detailed or analyzed:
 * Signin with social networks
  - social login with Google via OAuth2
 	* https://console.developers.google.com
+* Support https
+ - https://www.digitalocean.com/community/tutorials/how-to-create-a-ssl-certificate-on-nginx-for-ubuntu-12-04
