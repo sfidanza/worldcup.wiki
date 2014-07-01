@@ -104,4 +104,4 @@ Setting up SPDY on nginx is easy and described here:
 * https://chrislea.com/2012/11/16/speed-up-your-site-with-spdy-and-nginx/
 
 You can have a look at this site to check your configuration:
-* http://spdycheck.org/#worldcup2014.dagobah-online.com
+* http://spdycheck.org/
