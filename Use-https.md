@@ -78,8 +78,8 @@ I had two remaining issues after the above configuration (initially leading to a
 
 ### Forward Secrecy
 This is due to reordering of cipher suites by clients. It just takes a few rules in nginx.conf (makes sense to apply to all servers):
- - https://community.qualys.com/blogs/securitylabs/2013/06/25/ssl-labs-deploying-forward-secrecy
- - https://hynek.me/articles/hardening-your-web-servers-ssl-ciphers/
+* https://community.qualys.com/blogs/securitylabs/2013/06/25/ssl-labs-deploying-forward-secrecy
+* https://hynek.me/articles/hardening-your-web-servers-ssl-ciphers/
 
 Check the second link above for the latest updates. For info, this is what I used (I disabled `SSLv3` because I do not support IE6):
 
@@ -90,10 +90,18 @@ Check the second link above for the latest updates. For info, this is what I use
 
 ### Session resumption
 Enabling session resumption allows to improve https performance. It is done by a few more rules in nginx.conf:
- - http://vincent.bernat.im/en/blog/2011-ssl-session-reuse-rfc5077.html
- - http://tautt.com/best-nginx-configuration-for-security/
+* http://vincent.bernat.im/en/blog/2011-ssl-session-reuse-rfc5077.html
+* http://tautt.com/best-nginx-configuration-for-security/
 
 Again, what I used is:
 
     ssl_session_cache shared:SSL:50m;
     ssl_session_timeout 5m;
+
+
+## Increase performance with SPDY
+Setting up SPDY on nginx is easy and described here:
+* https://chrislea.com/2012/11/16/speed-up-your-site-with-spdy-and-nginx/
+
+You can have a look at this site to check your configuration:
+* http://spdycheck.org/#worldcup2014.dagobah-online.com
