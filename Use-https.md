@@ -70,3 +70,30 @@ The last two `add_header` lines deserve some explanation:
  - https://developer.mozilla.org/en-US/docs/Web/HTTP/X-Frame-Options
 
 Well, this should be enough to publish your secure web site. You have no excuse anymore to leave your users exposed! (sorry for that)
+
+## Get an A+ grade on SSL Labs
+* https://www.ssllabs.com/ssltest/analyze.html?d=worldcup2014.dagobah-online.com
+
+I had two remaining issues after the above configuration (initially leading to an A- rating):
+
+### Forward Secrecy
+This is due to reordering of cipher suites by clients. It just takes a few rules in nginx.conf (makes sense to apply to all servers):
+ - https://community.qualys.com/blogs/securitylabs/2013/06/25/ssl-labs-deploying-forward-secrecy
+ - https://hynek.me/articles/hardening-your-web-servers-ssl-ciphers/
+
+Check the second link above for the latest updates. For info, this is what I used (I disabled `SSLv3` because I do not support IE6):
+
+    ssl_prefer_server_ciphers On;
+    ssl_protocols TLSv1 TLSv1.1 TLSv1.2;
+    ssl_ciphers ECDH+AESGCM:DH+AESGCM:ECDH+AES256:DH+AES256:ECDH+AES128:DH+AES:ECDH+3DES:DH+3DES:RSA+AESGCM:RSA+AES:RSA+3DES:!aNULL:!MD5:!DSS;
+
+
+### Session resumption
+Enabling session resumption allows to improve https performance. It is done by a few more rules in nginx.conf:
+ - http://vincent.bernat.im/en/blog/2011-ssl-session-reuse-rfc5077.html
+ - http://tautt.com/best-nginx-configuration-for-security/
+
+Again, what I used is:
+
+    ssl_session_cache shared:SSL:50m;
+    ssl_session_timeout 5m;
