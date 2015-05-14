@@ -5,6 +5,9 @@ An SSL certificate does 2 things: it encrypts the client-server conversation, so
 This is basically the process to follow (it works on Ubuntu 12.04 as well):
 * https://www.digitalocean.com/community/tutorials/how-to-create-a-ssl-certificate-on-nginx-for-ubuntu-14-04
 
+Edit: Note that you will want to generate a sha256 key, so here is what to do slightly differently for this:
+* http://itigloo.com/security/generate-an-openssl-certificate-request-with-sha-256-signature/
+
 Easy enough, let's get to the next step.
 
 ### Create a trusted SSL certificate in StartSSL
@@ -13,9 +16,9 @@ StartSSL provides free SSL certificates. You may want to use any other service, 
 * http://www.troyhunt.com/2013/09/the-complete-guide-to-loading-free-ssl.html
 * http://www.westphahl.net/blog/2012/01/03/setting-up-https-with-nginx-and-startssl/
 
-When creating the certificate, you can skip the key creation, since you already have one. Back to your server, you should now create the certificate signing request (csr):
+When creating the certificate, you can skip the key creation, since you already have one. Back to your server, you should now create the certificate signing request (csr), specifying sha256 (if you did not do it yet):
 
-    sudo openssl req -new -key nginx.key -out nginx.csr
+    sudo openssl req -new -key nginx.key -sha256 -out nginx.csr
 
 Then you can copy the contents of the `nginx.csr` file into StartSSL and finish the process. When you get your certificate (see the second link above from troyhunt.com), you will need to concatenate the 2 certificates in one file on your server. For example:
 * `sudo nano worldcup2014.pem`
