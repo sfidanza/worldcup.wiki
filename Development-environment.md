@@ -48,7 +48,7 @@ Lucky for me, I had already adopted Git Extensions, so I did not need a console 
 The `grunt watch` console above is already a much better way of handling updates, namely running `grunt` every time I want to test client-side changes. I still need to do the same on the server side. Still, I need a way to control the console, and not have to open them manually one by one when I start working.
 
 Looking around, I found a great app, ConEmu, a multi-tab console emulator:
-- https://code.google.com/p/conemu-maximus5/
+- https://conemu.github.io/
 
 With it, I have setup a group of tabs, with nginx, node, `grunt watch`, mongod (these 4 sit in a 2x2 split console) and the main cmd line in the project root to do whatever else. To start my work, I now only need to start Eclipse, and start ConEmu on this tab group (which I can even do through the jump list). This automatically starts everything. As a bonus, I have setup another task to start putty on my production box, so this gives me a multi-tab putty as well, another thing I had been looking for.
 
