@@ -77,7 +77,7 @@ The second line starts nginx as a service. When you change the config (which is 
 
 The config file (in the repository: `conf/nginx-sites-available/worldcup2014`) needs to be copied to `/etc/nginx/sites-available`. Then it needs to be enabled (by creating a symbolic link into `sites-enabled`):
 
-    sudo ln -s /etc/nginx/sites-available/worldcup2014 /etc/nginx/sites-enabled/worldcup2014
+    sudo ln -s /etc/nginx/sites-available/worldcup2014 /etc/nginx/sites-enabled
 
 This allows you to easily manage multiple sites independently, and activate/deactivate them easily. For reference, here is the basic configuration to get started:
 
