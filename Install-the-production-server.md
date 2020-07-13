@@ -75,7 +75,7 @@ The second line starts nginx as a service. When you change the config (which is 
     cd /etc/nginx
     nginx -s reload
 
-The config file (in the repository: `conf/nginx-sites-available/worldcup2014`) needs to be copied to `/etc/nginx/conf.d/sites-available`. Then it needs to be enabled (by creating a symbolic link into `sites-enabled`):
+The config file (in the repository: `conf/nginx-sites-available/worldcup2014`) needs to be copied to `/etc/nginx/sites-available`. Then it needs to be enabled (by creating a symbolic link into `sites-enabled`):
 
     sudo ln -s /etc/nginx/sites-available/worldcup2014 /etc/nginx/sites-enabled/worldcup2014
 
